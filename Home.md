@@ -1,4 +1,5 @@
 Welcome to the TechnologyPoint wiki!
+
 View.post  与Hanlder.post区别，View会在自己布局完成后调用post,在自己的post中对自己改变，是得不到希望的结果的。
 View.setX 与setTranslate，做动画时最好用setTranslate，不会改变View本身的坐标位置，方便复原。
 ViewGroup .clipchild 可用于 子View超出本View布局。 子View可超出容器
