@@ -9,7 +9,8 @@ Welcome to the TechnologyPoint wiki!
 4 9path图片的最小拉伸像素是2个，可能是像素点不能整除原因。如果拉伸像素点只有1px，在显示上会有偏差。
 
 5 此方法用于跳转到应用设置页，但在vivo手机上，应用设置页里没有权限设置，只能查看存储详情
-  Uri packageURI = Uri.parse("package:" + context.getPackageName());//集成包使用
+
+  Uri packageURI = Uri.parse("package:" + context.getPackageName());
         Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageURI);
         try {
             context.startActivity(intent);
