@@ -17,3 +17,10 @@ Welcome to the TechnologyPoint wiki!
         } catch (Exception e) {//防止找不到页面
             e.printStackTrace();
         }
+6.ScrollView有时会有内容不够，但需要充满父容器的需求。设置fillViewport=true即可.
+
+7.Scheme跳转总结.
+  带Path会调用起相同host不带Path的Scheme。如：scheme://discovery/home 调起 scheme://discovery
+  当只有一个带Path时，不带Path也能调起带Path的。如:scheme://discovery 调起 scheme://discovery/home
+  当有带Path与不带Path时，不带Path只能调起自己，如:scheme://discovery 调起 scheme://discovery，不会调起scheme://discovery/home.反例见第一条。
+  当有两条及以上带Path时，不带Path调不起任何页面,如:scheme://discovery 调不起scheme://discovery/home,scheme://discovery/main
