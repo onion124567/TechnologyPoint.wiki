@@ -24,3 +24,7 @@ Welcome to the TechnologyPoint wiki!
   当只有一个带Path时，不带Path也能调起带Path的。如:scheme://discovery 调起 scheme://discovery/home
   当有带Path与不带Path时，不带Path只能调起自己，如:scheme://discovery 调起 scheme://discovery，不会调起scheme://discovery/home.反例见第一条。
   当有两条及以上带Path时，不带Path调不起任何页面,如:scheme://discovery 调不起scheme://discovery/home,scheme://discovery/main
+
+8.drawBitmap Rect绘制总结.
+  new Rect(left, top,right,bottom)其中，left和top控制绘制坐标，right,bottom控制绘制区域大小.
+  canvas.drawBitmap(bitmap,srcRect,destRect,paint)其中，srcRect是绘制bitmap哪一部分区域，destRect是讲bitmap绘制在canvas哪一区域，两者大小不等时，会被缩放或者拉伸。
