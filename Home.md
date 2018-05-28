@@ -28,3 +28,6 @@ Welcome to the TechnologyPoint wiki!
 8.drawBitmap Rect绘制总结.
   new Rect(left, top,right,bottom)其中，left和top控制绘制坐标，right,bottom控制绘制区域大小.
   canvas.drawBitmap(bitmap,srcRect,destRect,paint)其中，srcRect是绘制bitmap哪一部分区域，destRect是讲bitmap绘制在canvas哪一区域，两者大小不等时，会被缩放或者拉伸。
+
+9.scrollview居中
+android:fillViewport="true"
