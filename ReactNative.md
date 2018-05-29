@@ -1,0 +1,36 @@
+1.function的正反调用
+Component父子间function的调用：
+父调用子，this.refs.son.methodname();//注意，son一定要render后,生成了Dom节点才能调用。否则会undefined;
+子调用父，通过子constructor中，props传入。保存后直接调用即可。//注意：此为回调方法调用，会导致this为子，需提前将方法bind父。
+例如this.jumpPre = this.jumpPre.bind(this)
+
+2.setState
+setState用来更新视图。如state有变化，则会更新视图。但setState有延迟，更改后不要立刻访问其值。逻辑数据不建议存入state中。
+setState前state需要构造方法被定义一次，不应多次定义state。
+
+3.Dom节点
+无特殊优化时，Dom节点在每次render时都会重新创建。
+系统自动回收不用的Dom对象。
+
+4.屏幕适配
+android状态栏高度 StatusBar.currentHeight
+iOS状态栏高度 20
+iphoneX 屏幕 w:375 h:812 ;状态栏高度 44，底部按钮高度 34
+iphone5S 屏幕 w:320 h:568
+
+5.border
+border为0.5时，在iphoneX等部分机型出现问题。renderView来代替border
+
+6.KeyBoard
+android:无问题，调用Keyboard.dismiss()即可
+ios：隐藏Keyboard,  
+UIManager.blur(this.textFieldID)
+<TextInput onFocus={this.onFocus}/>
+ onFocus = (e) => {
+        //获取当前是激活的是哪个文本框
+        if (Global.isIOS()) {
+            this.textFieldID = e.nativeEvent.target
+            this.input = ReactNativeComponentTree.getInstanceFromNode(this.textFieldID).stateNode;
+        }
+ }
+键盘阻挡输入框，需给可滚动父容器添加滚动动画
