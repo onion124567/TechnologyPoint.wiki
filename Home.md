@@ -31,3 +31,6 @@ Welcome to the TechnologyPoint wiki!
 
 9.scrollview居中
 android:fillViewport="true"
+
+10.LinkedHashMap在activity之间传递
+LinkedHashMap反序列化时只能转成HashMap，失去了有序属性。建议通过公共类存储
