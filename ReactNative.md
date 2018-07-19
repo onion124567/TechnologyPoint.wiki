@@ -5,7 +5,7 @@ Component父子间function的调用：
 例如this.jumpPre = this.jumpPre.bind(this)
 
 2.setState
-setState用来更新视图。如state有变化，则会更新视图。但setState有延迟，更改后不要立刻访问其值。逻辑数据不建议存入state中。
+setState用来更新视图。如state有变化，则会更新视图。但setState有延迟，更改后不要立刻访问其值。setState第二个参数为回调函数。逻辑数据不建议存入state中。
 setState前state需要构造方法被定义一次，不应多次定义state。
 
 3.Dom节点
@@ -34,3 +34,12 @@ UIManager.blur(this.textFieldID)
         }
  }
 键盘阻挡输入框，需给可滚动父容器添加滚动动画
+
+7.State渲染优化
+setState会刷新整个视图，如果所有View在一个component上，setState后都会重新渲染，建议进行优化，封装成单个component，调用组件方法局部刷新。如将titlebar,bottommenu封装，遇到flatlist需要刷新时，可刷新显示部分，在onViewableItemsChanged中再控制刷新。
+此外，state中未影响部分建议直接写在return中，减少不必要的渲染.
+
+8.componentWillReceiveProps
+状态改变时，可以在此方法中再次接到props，可进行setState，重新渲染。
+
+9.
