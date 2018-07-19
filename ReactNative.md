@@ -42,4 +42,5 @@ setState会刷新整个视图，如果所有View在一个component上，setState
 8.componentWillReceiveProps
 状态改变时，可以在此方法中再次接到props，可进行setState，重新渲染。
 
-9.
+9.overflow
+view的该style可以设置成 overflow:"hidden" 控制子布局不超过父布局，但在android上失效，可以给view设置背景颜色，非透明色，使其有效。
