@@ -34,3 +34,6 @@ android:fillViewport="true"
 
 10.LinkedHashMap在activity之间传递
 LinkedHashMap反序列化时只能转成HashMap，失去了有序属性。建议通过公共类存储
+
+11.android查看运行中的activity栈命令
+adb shell dumpsys activity activities | sed -En -e '/Stack #/p' -e '/Running activities/,/Run #0/p'
