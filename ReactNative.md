@@ -47,3 +47,6 @@ view的该style可以设置成 overflow:"hidden" 控制子布局不超过父布�
 
 10.Component继承
 继承时，子类state会覆盖父类state，父类中定义无效，如果需要用state，可以在子类中定义，父类中直接使用。子类render必须实现。
+
+11.设置图文混排
+<Text>标签作为容器，内包其他标签，包含的<Text>标签不可用fontFaimly属性，否则将失效
