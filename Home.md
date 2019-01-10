@@ -4,7 +4,8 @@ Welcome to the TechnologyPoint wiki!
 
 2 View.setX 与setTranslate，做动画时最好用setTranslate，不会改变View本身的坐标位置，方便复原。
 
-3 ViewGroup .clipchild 可用于 子View超出本View布局。 子View可超出容器
+3 ViewGroup .clipchild 可用于 子View超出本View布局。 子View可超出容器。有padding时，clipchild有可能失效。clipchild属性
+要加载爷爷布局上。
 
 4 9path图片的最小拉伸像素是2个，可能是像素点不能整除原因。如果拉伸像素点只有1px，在显示上会有偏差。
 
