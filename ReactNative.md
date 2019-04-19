@@ -50,3 +50,6 @@ view的该style可以设置成 overflow:"hidden" 控制子布局不超过父布�
 
 11.设置图文混排
 <Text>标签作为容器，内包其他标签，包含的<Text>标签不可用fontFaimly属性，否则将失效
+
+12.alignSelf
+会改变控件大小
