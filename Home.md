@@ -38,3 +38,6 @@ LinkedHashMap反序列化时只能转成HashMap，失去了有序属性。建议
 
 11.android查看运行中的activity栈命令
 adb shell dumpsys activity activities | sed -En -e '/Stack #/p' -e '/Running activities/,/Run #0/p'
+
+12.viewpager notifyDataSetChanged不会刷新,因为有observer,数据的删除改变都不会刷新。此时可以复写pageadapter的getItemPosition方法中返回POSITION_NONE.这样每次notifyDataSetChanged都会instantiateItem创建。
+如果所有UI都是在instantiateItem渲染则没有问题，但如果有异步回调渲染，viewpager.getCurrentItem不准。会导致显示错乱
