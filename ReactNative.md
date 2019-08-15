@@ -53,3 +53,9 @@ view的该style可以设置成 overflow:"hidden" 控制子布局不超过父布�
 
 12.alignSelf
 会改变控件大小
+
+13.pointerEvents 
+可用来解决view覆盖的事件拦截问题 pointerEvents={'none'}
+auto：视图可以作为触控事件的目标。
+none：视图不能作为触控事件的目标。
+box-none：视图自身不能作为触控事件的目标，但其子视图可以。
