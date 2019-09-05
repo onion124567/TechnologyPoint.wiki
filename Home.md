@@ -41,3 +41,5 @@ adb shell dumpsys activity activities | sed -En -e '/Stack #/p' -e '/Running act
 
 12.viewpager notifyDataSetChanged不会刷新,因为有observer,数据的删除改变都不会刷新。此时可以复写pageadapter的getItemPosition方法中返回POSITION_NONE.这样每次notifyDataSetChanged都会instantiateItem创建。
 如果所有UI都是在instantiateItem渲染则没有问题，但如果有异步回调渲染，viewpager.getCurrentItem不准。会导致显示错乱
+
+13.自定义view，执行动画时，会在5.0部分手机上崩溃，也没有crash信息。可能是硬件加速所导致。需要在自定义view中setLayerType(View.LAYER_TYPE_SOFTWARE, null);
