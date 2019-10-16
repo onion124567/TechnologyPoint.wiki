@@ -43,3 +43,5 @@ adb shell dumpsys activity activities | sed -En -e '/Stack #/p' -e '/Running act
 如果所有UI都是在instantiateItem渲染则没有问题，但如果有异步回调渲染，viewpager.getCurrentItem不准。会导致显示错乱
 
 13.自定义view，执行动画时，会在5.0部分手机上崩溃，也没有crash信息。可能是硬件加速所导致。需要在自定义view中setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+
+14.view的onSizeChanged 里不能addView,子view会看不见，宽高为0
