@@ -59,3 +59,7 @@ view的该style可以设置成 overflow:"hidden" 控制子布局不超过父布�
 auto：视图可以作为触控事件的目标。
 none：视图不能作为触控事件的目标。
 box-none：视图自身不能作为触控事件的目标，但其子视图可以。
+此属性要加在容器类型的view上，加在Image上无效。
+
+14interceptHorizontalPop={true}//当前ScrollView可右滑时，不触发手势返回
+                    interceptPop={true}//当前ScrollView不触发手势返回
