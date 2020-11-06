@@ -63,3 +63,17 @@ box-none：视图自身不能作为触控事件的目标，但其子视图可以
 
 14interceptHorizontalPop={true}//当前ScrollView可右滑时，不触发手势返回
                     interceptPop={true}//当前ScrollView不触发手势返回
+
+
+15 如果Text中包含Image，在样式中设置的width和height在安卓和苹果是完全不一样的。
+
+可以使用下面的方法进行适配
+import { PixelRatio } from 'react-native';
+
+this.imageScale = Platform.OS === 'ios' ? 1 : PixelRatio.get();
+
+<Text>
+
+<Image style={{width: width * this.imageScale, height: height * this.imageScale}} />
+
+</ Text>
