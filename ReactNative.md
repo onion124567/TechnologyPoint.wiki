@@ -77,3 +77,10 @@ this.imageScale = Platform.OS === 'ios' ? 1 : PixelRatio.get();
 <Image style={{width: width * this.imageScale, height: height * this.imageScale}} />
 
 </ Text>
+
+16  onContentSizeChange={(event) => {
+                              this.setState({
+                                  textHeight: event.nativeEvent.contentSize.height>Global.TextInputHight?event.nativeEvent.contentSize.height:Global.TextInputHight
+                              })
+                          }}
+用于TextInput自适应撑起高度
