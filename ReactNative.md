@@ -84,3 +84,5 @@ this.imageScale = Platform.OS === 'ios' ? 1 : PixelRatio.get();
                               })
                           }}
 用于TextInput自适应撑起高度
+
+17 TouchableWithoutFeedback 的部分style属性，如position: 'absolute',位置会异常
